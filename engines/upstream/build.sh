@@ -13,6 +13,10 @@ readonly CUDA_ARCHITECTURES="86;120"
 
 export PATH="/opt/cuda/bin:$PATH"
 
+# A build cache generated from another source path (for example, before a
+# directory rename) cannot be reconfigured; start from a clean build directory.
+bash "$ROOT_DIR/../../scripts/ensure-fresh-build-dir.sh" "$SRC_DIR" "$BUILD_DIR"
+
 if [[ -d "$SRC_DIR/.git" ]]; then
   echo "using existing upstream llama.cpp checkout: $(git -C "$SRC_DIR" describe --tags --always --dirty 2>/dev/null || git -C "$SRC_DIR" rev-parse --short HEAD)"
 else

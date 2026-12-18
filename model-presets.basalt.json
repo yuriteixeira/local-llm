@@ -1,0 +1,23 @@
+{
+  // Basalt server config, read by engines/basalt/run.sh.
+  // Model paths are relative to this file. Basalt needs a Blackwell GPU;
+  // "gpu" uses the CUDA_VISIBLE_DEVICES numbering of basalt-device
+  // (device 0 = RTX 3070, device 1 = RTX 5060 Ti on this machine).
+  "version": 2,
+  "models": [
+    {
+      "model": "models/Qwen4-35B-A3B-NVFP4.basalt",
+      "alias": "qwen4",
+      "gpu": 1,
+      "kv": "nvfp4",
+      "max-context": 262144,
+      "ple-io": "ram",
+      "drafter": "dflash2",
+      "spec": 8,
+      "vision": "dynamic",
+      "max-running": 1,
+      "ram-reserve-mib": 4096,
+      "conversation-idle-seconds": 600
+    }
+  ]
+}

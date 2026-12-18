@@ -1,4 +1,4 @@
-# Llama.cpp - My experiments with models & presets
+# My experiments with inference engines, models & presets
 
 ## Disclaimer
 
@@ -8,18 +8,17 @@ Use AI to help you out!
 
 ## Workflow
 
-Assuming you cloned to `/home/you/repos/llama` and that you use https://pi.dev: 
+Run these commands from the repo root. Replace `<engine>` with `upstream` or `basalt`.
 
-1. Research what models fit your hardware and write preset entries accordingly in `./model-presets.upstream.ini` (just follow the examples there)
-2. Run `./manage-server.sh download-models`, which will download the models from https://huggingface.co.
-3. Run `./manage-server.sh build`, and then, `./manage-server.sh enable && ./manage-server.sh start && ./manage-server.sh logs`. Test with `curl -s http://localhost:8080/v1/models`, it should return the preset entries you have.
-4. Use Pi's `/llama` to load a model (if it fails to load, logs will tell why, probably OOM or unsupported args)
+1. Pick a model that fits your hardware. Use `model-presets.upstream.ini` for llama.cpp or `model-presets.basalt.json` for Basalt.
+2. Run `./manage-server.sh download-models` for llama.cpp or `PRESET=model-presets.basalt.json ./manage-server.sh download-models` for Basalt.
+3. On a fresh clone, run `git submodule update --init engines/<engine>/src`. Build with `./manage-server.sh update-build <engine>`, then run `./manage-server.sh install --engine <engine> --host 127.0.0.1`. This starts the service and enables it at boot. Check `curl -fsS http://127.0.0.1:8080/v1/models`. For Basalt, wait until `curl -fsS http://127.0.0.1:8080/health` reports `"loaded": true`. If the model does not load, run `./manage-server.sh logs`.
+4. In Pi, use `/llama` for llama.cpp. For Basalt, copy [the example config](examples/pi/models.json) to `~/.pi/agent/models.json` if you do not have one. Otherwise, add its `basalt` entry to your existing `providers` object. Then select `/model basalt/qwen4` and send a prompt.
 5. Prompt the hell out of it and start your tweaking journey!
 
-## About the LLM inference engines inside `./versions`
+## About the inference engines inside `./engines`
 
-We're focusing on `upstream` llama-cpp for now, but we tested other forks like `turboquant` & `buun` in the past. Check git logs for more details.
-They a
+This project supports upstream llama.cpp and Basalt. Basalt requires an NVIDIA Blackwell GPU.
 
 ### Updating the inference engines
 

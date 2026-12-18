@@ -8,8 +8,8 @@ Usage: ./manage-server.sh [--instance <name>] <action> [installer options]
 Actions:
   install      Install/update the systemd template service and env file
   download-models  Download and verify models from the selected preset
-  update-build [version] [branch]  Fetch the latest source and compile it
-  changelog [version] [branch]  Summarize remote changes without updating or compiling
+  update-build [engine] [branch]  Fetch the latest source and compile it
+  changelog [engine] [branch]  Summarize remote changes without updating or compiling
   enable       Enable the service at boot
   start        Start the service
   stop         Stop the service
@@ -19,17 +19,18 @@ Actions:
   snapshot     Print useful diagnostics for nvidia-persistenced and the service
   test-start   Run the cold-start validation script
 
-Instance defaults to $LLAMA_SERVICE_INSTANCE or $USER.
+Instance defaults to $INFER_SERVICE_INSTANCE or $USER.
+Engines are upstream and basalt; pass --engine <name> to "install" to pick one.
 Installer options after "install" are forwarded to scripts/install-system-service.sh.
 The download-models action uses PRESET and MAX_JOBS from the environment.
-The update-build action defaults to upstream master. Fork defaults are master
-for buun and feature/turboquant-kv-cache for turboquant. It does not restart the service.
-The changelog action uses pi -p and saves /tmp/llama-<version>-summary-YYYY-MM-DD.md.
+The update-build action defaults to upstream on master. Basalt defaults to main.
+It does not restart the service.
+The changelog action uses pi -p and saves /tmp/engine-<engine>-summary-YYYY-MM-DD.md.
 USAGE
 }
 
 SCRIPT_DIR="$(cd -- "$(dirname -- "${BASH_SOURCE[0]}")" && pwd)"
-INSTANCE="${LLAMA_SERVICE_INSTANCE:-${USER}}"
+INSTANCE="${INFER_SERVICE_INSTANCE:-${LLAMA_SERVICE_INSTANCE:-$USER}}"
 
 while [[ $# -gt 0 ]]; do
   case "$1" in
@@ -54,7 +55,7 @@ if [[ -z "$ACTION" ]]; then
 fi
 shift || true
 
-SERVICE_NAME="llama-server@${INSTANCE}.service"
+SERVICE_NAME="inference-server@${INSTANCE}.service"
 
 case "$ACTION" in
   install)
@@ -95,10 +96,10 @@ case "$ACTION" in
     journalctl -u "$SERVICE_NAME" -n 120 --no-pager || true
     echo
     echo "# environment file"
-    if [[ -r "/etc/llama-server/${INSTANCE}.env" ]]; then
-      sed 's/^/  /' "/etc/llama-server/${INSTANCE}.env"
+    if [[ -r "/etc/inference-server/${INSTANCE}.env" ]]; then
+      sed 's/^/  /' "/etc/inference-server/${INSTANCE}.env"
     else
-      echo "  /etc/llama-server/${INSTANCE}.env is not readable"
+      echo "  /etc/inference-server/${INSTANCE}.env is not readable"
     fi
     ;;
   test-start)

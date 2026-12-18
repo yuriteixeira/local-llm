@@ -1,13 +1,6 @@
-[submodule "buun-llama-cpp"]
-	path = versions/buun/src
-	url = git@github.com:spiritbuun/buun-llama-cpp.git
 [submodule "upstream-llama-cpp"]
-	path = versions/upstream/src
+	path = engines/upstream/src
 	url = https://github.com/ggml-org/llama.cpp.git
-[submodule "turboquant-llama-cpp"]
-	path = versions/turboquant/src
-	url = https://github.com/TheTom/llama-cpp-turboquant.git
-	branch = feature/turboquant-kv-cache
-[submodule "versions/basalt"]
-	path = versions/basalt
+[submodule "basalt"]
+	path = engines/basalt/src
 	url = git@github.com:jesdga95/basalt.git

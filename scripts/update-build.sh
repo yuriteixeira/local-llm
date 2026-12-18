@@ -7,8 +7,7 @@ fail() {
 }
 
 ROOT_DIR="$(cd -- "$(dirname -- "${BASH_SOURCE[0]}")/.." && pwd)"
-source "$ROOT_DIR/scripts/version-source.sh" "$@"
-BUILD_SCRIPT="$ROOT_DIR/versions/$VERSION/build-$VERSION-llama-cpp.sh"
+source "$ROOT_DIR/scripts/engine-source.sh" "$@"
 [[ -f "$BUILD_SCRIPT" ]] || fail "missing build script: $BUILD_SCRIPT"
 if [[ ! -e "$SRC_DIR" ]]; then
   git clone --branch "$BRANCH" --single-branch "$REPO_URL" "$SRC_DIR"
@@ -27,5 +26,5 @@ else
     fail 'local branch has commits not present on the remote; resolve them before building'
 fi
 
-echo "Building $VERSION from $BRANCH at $(git -C "$SRC_DIR" rev-parse --short HEAD)"
+echo "Building $ENGINE from $BRANCH at $(git -C "$SRC_DIR" rev-parse --short HEAD)"
 exec bash "$BUILD_SCRIPT"

@@ -1,0 +1,39 @@
+[Unit]
+Description=Local inference server (%i)
+After=network.target nvidia-persistenced.service
+Wants=nvidia-persistenced.service
+
+[Service]
+Type=simple
+User=%i
+Group=%i
+EnvironmentFile=/etc/inference-server/%i.env
+
+# Wait for the NVIDIA driver/CUDA runtime to be usable after boot.
+# Each engine ships its own probe script under engines/<engine>/probe.sh;
+# probing is individually timed out because CUDA probing can hang while
+# the driver is settling.
+ExecStartPre=/bin/sh -lc 'cd "$INFER_WORKDIR" && exec "engines/$INFER_ENGINE/probe.sh"'
+
+# The engine run script maps the INFER_* environment variables to the
+# engine's own flags; engine specifics stay inside engines/<engine>/.
+ExecStart=/bin/sh -lc 'cd "$INFER_WORKDIR" && exec "engines/$INFER_ENGINE/run.sh"'
+
+Restart=always
+RestartSec=10
+TimeoutStartSec=30min
+
+LimitNOFILE=65536
+LimitMEMLOCK=infinity
+
+StandardOutput=journal
+StandardError=journal
+SyslogIdentifier=inference-server-%i
+
+ProtectSystem=full
+ProtectHome=read-only
+PrivateTmp=true
+NoNewPrivileges=true
+
+[Install]
+WantedBy=multi-user.target

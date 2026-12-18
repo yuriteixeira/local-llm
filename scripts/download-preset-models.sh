@@ -124,6 +124,23 @@ confirm_download() {
 }
 
 # Read model paths and ignore comments and other preset settings.
+# Preset files are llama.cpp ini files or basalt JSON configs.
+preset_model_paths() {
+  if [[ "$PRESET" == *.json ]]; then
+    grep -oE '"model"[[:space:]]*:[[:space:]]*"[^"]+"' "$PRESET" |
+      sed -E 's/^"model"[[:space:]]*:[[:space:]]*"//; s/"$//' # strip key, quotes
+  else
+    awk '
+      /^[[:space:]]*model[[:space:]]*=/ {
+        sub(/^[^=]*=[[:space:]]*/, "")
+        sub(/[[:space:]]+[;#].*$/, "")
+        sub(/[[:space:]]*$/, "")
+        if (length) print
+      }
+    ' "$PRESET"
+  fi
+}
+
 while IFS= read -r dest; do
   [[ "$dest" = /* ]] || dest="$ROOT_DIR/$dest"
   [[ -n "${SEEN[$dest]:-}" ]] && continue
@@ -131,8 +148,17 @@ while IFS= read -r dest; do
 
   filename="${dest##*/}"
   parent="${dest%/*}"
-  org="${parent##*/}"
-  repo_dir="$(repository_name "$filename")"
+  if [[ "$filename" == *.basalt ]]; then
+    # Basalt packs live in jesdga/<Model>-Basalt repositories directly on
+    # Hugging Face. Only the NVFP4 suffix is stripped here; add more pack
+    # suffixes as they appear.
+    org="jesdga"
+    repo_dir="${filename%.basalt}"
+    repo_dir="${repo_dir%-NVFP4}-Basalt"
+  else
+    org="${parent##*/}"
+    repo_dir="$(repository_name "$filename")"
+  fi
   url="https://huggingface.co/$org/$repo_dir/resolve/main/$filename"
   checksum="$(remote_checksum "$url")"
   if [[ -f "$dest" ]]; then
@@ -146,14 +172,7 @@ while IFS= read -r dest; do
     fi
   fi
   DOWNLOADS+=("$dest"$'\t'"$url"$'\t'"$checksum")
-done < <(awk '
-  /^[[:space:]]*model[[:space:]]*=/ {
-    sub(/^[^=]*=[[:space:]]*/, "")
-    sub(/[[:space:]]+[;#].*$/, "")
-    sub(/[[:space:]]*$/, "")
-    if (length) print
-  }
-' "$PRESET")
+done < <(preset_model_paths)
 
 download_one() {
   local spec="$1"
