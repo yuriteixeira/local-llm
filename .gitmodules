@@ -1,5 +1,5 @@
-[submodule "upstream-llama-cpp"]
-	path = engines/upstream/src
+[submodule "llama-cpp"]
+	path = engines/llama-cpp/src
 	url = https://github.com/ggml-org/llama.cpp.git
 [submodule "basalt"]
 	path = engines/basalt/src

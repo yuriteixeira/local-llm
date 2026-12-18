@@ -10,7 +10,7 @@ Install the inference-server systemd template and create the instance environmen
 Options:
   --user <name>         Linux user/group to run the service as (default: $SUDO_USER or $USER)
   --instance <name>     Systemd template instance name (default: same as --user)
-  --engine <name>       Inference engine: upstream or basalt (default: upstream)
+  --engine <name>       Inference engine: llama-cpp or basalt (default: llama-cpp)
   --host <host>         Bind host (default: 0.0.0.0)
   --port <port>         Bind port (default: 8080)
   --device <device>     Legacy single CUDA readiness probe selector (default: CUDA1)
@@ -89,7 +89,7 @@ REPO_DIR=$(repo_dir)
 ROOT_DIR="$REPO_DIR"
 SERVICE_USER=${SUDO_USER:-${USER}}
 INSTANCE=""
-ENGINE="upstream"
+ENGINE="llama-cpp"
 INFER_WORKDIR="$REPO_DIR"
 INFER_BIN=""
 INFER_HOST="0.0.0.0"

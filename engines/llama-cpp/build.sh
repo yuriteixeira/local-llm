@@ -17,8 +17,8 @@ export PATH="/opt/cuda/bin:$PATH"
 # directory rename) cannot be reconfigured; start from a clean build directory.
 bash "$ROOT_DIR/../../scripts/ensure-fresh-build-dir.sh" "$SRC_DIR" "$BUILD_DIR"
 
-if [[ -d "$SRC_DIR/.git" ]]; then
-  echo "using existing upstream llama.cpp checkout: $(git -C "$SRC_DIR" describe --tags --always --dirty 2>/dev/null || git -C "$SRC_DIR" rev-parse --short HEAD)"
+if [[ -e "$SRC_DIR/.git" ]]; then
+  echo "using existing llama.cpp checkout: $(git -C "$SRC_DIR" describe --tags --always --dirty 2>/dev/null || git -C "$SRC_DIR" rev-parse --short HEAD)"
 else
   mkdir -p "$(dirname "$SRC_DIR")"
   git clone "$REPO_URL" "$SRC_DIR"
@@ -37,8 +37,8 @@ cmake -S "$SRC_DIR" -B "$BUILD_DIR" -G Ninja \
 cmake --build "$BUILD_DIR" --parallel "$JOBS"
 
 echo
-echo "upstream llama.cpp source: $SRC_DIR"
-echo "upstream llama.cpp build:  $BUILD_DIR"
+echo "llama.cpp source:          $SRC_DIR"
+echo "llama.cpp build:           $BUILD_DIR"
 echo "CUDA arch:                 $CUDA_ARCHITECTURES"
 echo "server binary:             $BUILD_DIR/bin/llama-server"
 echo "cli binary:                $BUILD_DIR/bin/llama-cli"

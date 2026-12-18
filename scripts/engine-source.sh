@@ -3,15 +3,15 @@
 # Sets ENGINE, BRANCH, ENGINE_DIR, SRC_DIR, REPO_URL, DEFAULT_BRANCH,
 # BUILD_SCRIPT, SERVER_BIN, RUN_SCRIPT, PROBE_SCRIPT, DEFAULT_PRESET and
 # DEFAULT_EXPECTED_DEVICES for the requested engine.
-ENGINE="${1:-upstream}"
+ENGINE="${1:-llama-cpp}"
 [[ $# -le 2 ]] || fail 'expected optional engine and branch arguments'
 case "$ENGINE" in
-  upstream)
+  llama-cpp)
     REPO_URL='https://github.com/ggml-org/llama.cpp.git'
     DEFAULT_BRANCH=master
-    BUILD_SCRIPT="$ROOT_DIR/engines/upstream/build.sh"
-    SERVER_BIN="$ROOT_DIR/engines/upstream/src/build/bin/llama-server"
-    DEFAULT_PRESET="$ROOT_DIR/model-presets.upstream.ini"
+    BUILD_SCRIPT="$ROOT_DIR/engines/llama-cpp/build.sh"
+    SERVER_BIN="$ROOT_DIR/engines/llama-cpp/src/build/bin/llama-server"
+    DEFAULT_PRESET="$ROOT_DIR/model-presets.llama-cpp.ini"
     DEFAULT_EXPECTED_DEVICES='CUDA0,CUDA1'
     ;;
   basalt)
@@ -24,7 +24,7 @@ case "$ENGINE" in
     # CUDA_VISIBLE_DEVICES does, so there is no CUDA name to require here.
     DEFAULT_EXPECTED_DEVICES=''
     ;;
-  *) fail "unknown engine: $ENGINE (use upstream or basalt)" ;;
+  *) fail "unknown engine: $ENGINE (use llama-cpp or basalt)" ;;
 esac
 BRANCH="${2:-$DEFAULT_BRANCH}"
 git check-ref-format "refs/heads/$BRANCH" >/dev/null || fail "invalid branch: $BRANCH"

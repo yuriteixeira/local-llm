@@ -1,5 +1,5 @@
 #!/usr/bin/env bash
-# Start the upstream llama.cpp server with the INFER_* service environment.
+# Start the llama.cpp server with the INFER_* service environment.
 set -euo pipefail
 
 ENGINE_DIR="$(cd -- "$(dirname -- "${BASH_SOURCE[0]}")" && pwd)"

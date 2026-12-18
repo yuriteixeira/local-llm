@@ -24,7 +24,7 @@ Key facts behind the numbers:
 
 ## Recommended preset changes
 
-In `./model-presets.upstream.ini`, under section `[4-qwen3.8-27b-gsq-rco-iq3-64k-mtp2-single]`:
+In `./model-presets.llama-cpp.ini`, under section `[4-qwen3.8-27b-gsq-rco-iq3-64k-mtp2-single]`:
 
 **Option A: 128k (recommended first step, comfortable fit)**
 ```ini
@@ -58,7 +58,7 @@ Both cards have 448 GB/s memory bandwidth (3070: 14 Gbps x 256 bit; 5060 Ti: 8 G
 ## Sources
 
 Local (all verified by me in this session):
-- Fit projections: `versions/upstream/src/build/bin/llama-fit-params` runs listed in the table above (12633 / 14001 / 16945 one GPU; 10628 / 4982 at ts 3,1 128k; 13639 / 5159 at ts 4,1 256k ub 256; 6582 at ts 3,1 256k).
+- Fit projections: `engines/llama-cpp/src/build/bin/llama-fit-params` runs listed in the table above (12633 / 14001 / 16945 one GPU; 10628 / 4982 at ts 3,1 128k; 13639 / 5159 at ts 4,1 256k ub 256; 6582 at ts 3,1 256k).
 - MTP draft overhead: live server log (64k: projected 13548, actual 15493) minus fit 12633 = 915 MiB.
 - `src/llama-arch.cpp:1181 1215`, `src/llama-model.cpp:1591 1599` and `2655 2830`, `src/llama-context.cpp:3822 3828`, `src/llama-hparams.cpp:227 268`, `common/fit.cpp:183`, `tools/fit-params/fit-params.cpp` as cited above.
 - Hardware: `nvidia-smi` (CUDA0 RTX 3070 7893 MiB idle, CUDA1 RTX 5060 Ti 15938 MiB).

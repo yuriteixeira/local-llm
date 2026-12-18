@@ -8,9 +8,9 @@ Use AI to help you out!
 
 ## Workflow
 
-Run these commands from the repo root. Replace `<engine>` with `upstream` or `basalt`.
+Run these commands from the repo root. Replace `<engine>` with `llama-cpp` or `basalt`.
 
-1. Pick a model that fits your hardware. Use `model-presets.upstream.ini` for llama.cpp or `model-presets.basalt.json` for Basalt.
+1. Pick a model that fits your hardware. Use `model-presets.llama-cpp.ini` for llama.cpp or `model-presets.basalt.json` for Basalt.
 2. Run `./manage-server.sh download-models` for llama.cpp or `PRESET=model-presets.basalt.json ./manage-server.sh download-models` for Basalt.
 3. On a fresh clone, run `git submodule update --init engines/<engine>/src`. Build with `./manage-server.sh update-build <engine>`, then run `./manage-server.sh install --engine <engine> --host 127.0.0.1`. This starts the service and enables it at boot. Check `curl -fsS http://127.0.0.1:8080/v1/models`. For Basalt, wait until `curl -fsS http://127.0.0.1:8080/health` reports `"loaded": true`. If the model does not load, run `./manage-server.sh logs`.
 4. In Pi, use `/llama` for llama.cpp. For Basalt, copy [the example config](examples/pi/models.json) to `~/.pi/agent/models.json` if you do not have one. Otherwise, add its `basalt` entry to your existing `providers` object. Then select `/model basalt/qwen4` and send a prompt.
@@ -18,11 +18,11 @@ Run these commands from the repo root. Replace `<engine>` with `upstream` or `ba
 
 ## About the inference engines inside `./engines`
 
-This project supports upstream llama.cpp and Basalt. Basalt requires an NVIDIA Blackwell GPU.
+This project supports llama.cpp and Basalt. Basalt requires an NVIDIA Blackwell GPU.
 
 ### Updating the inference engines
 
-To fetch the latest upstream on the `master` branch and compile it, run:
+To fetch the latest llama.cpp source on the `master` branch and compile it, run:
 
 ```sh
 ./manage-server.sh changelog    # To see what's changed before you update (depends on Pi configured with a working model)

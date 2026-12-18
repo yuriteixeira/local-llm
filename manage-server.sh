@@ -20,10 +20,10 @@ Actions:
   test-start   Run the cold-start validation script
 
 Instance defaults to $INFER_SERVICE_INSTANCE or $USER.
-Engines are upstream and basalt; pass --engine <name> to "install" to pick one.
+Engines are llama-cpp and basalt; pass --engine <name> to "install" to pick one.
 Installer options after "install" are forwarded to scripts/install-system-service.sh.
 The download-models action uses PRESET and MAX_JOBS from the environment.
-The update-build action defaults to upstream on master. Basalt defaults to main.
+The update-build action defaults to llama-cpp on master. Basalt defaults to main.
 It does not restart the service.
 The changelog action uses pi -p and saves /tmp/engine-<engine>-summary-YYYY-MM-DD.md.
 USAGE

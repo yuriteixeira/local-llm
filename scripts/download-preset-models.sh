@@ -2,7 +2,7 @@
 set -euo pipefail
 
 ROOT_DIR="$(cd "$(dirname "${BASH_SOURCE[0]}")/.." && pwd)"
-PRESET="${PRESET:-$ROOT_DIR/model-presets.upstream.ini}"
+PRESET="${PRESET:-$ROOT_DIR/model-presets.llama-cpp.ini}"
 
 MAX_JOBS="${MAX_JOBS:-3}"
 DOWNLOADS=()

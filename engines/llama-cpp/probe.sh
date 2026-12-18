@@ -1,5 +1,5 @@
 #!/usr/bin/env bash
-# Wait until the NVIDIA driver is ready and upstream llama.cpp lists the
+# Wait until the NVIDIA driver is ready and llama.cpp lists the
 # expected CUDA devices.
 set -euo pipefail
 
