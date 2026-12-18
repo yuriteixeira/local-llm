@@ -8,3 +8,6 @@
 	path = versions/turboquant/src
 	url = https://github.com/TheTom/llama-cpp-turboquant.git
 	branch = feature/turboquant-kv-cache
+[submodule "versions/basalt"]
+	path = versions/basalt
+	url = git@github.com:jesdga95/basalt.git
