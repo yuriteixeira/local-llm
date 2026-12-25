@@ -22,9 +22,9 @@ This project supports llama.cpp and Basalt. Basalt requires an NVIDIA Blackwell 
 
 ### Updating the inference engines
 
-To fetch the latest llama.cpp source on the `master` branch and compile it, run:
+To fetch the latest llama.cpp release and compile it, run:
 
 ```sh
 ./manage-server.sh changelog    # To see what's changed before you update (depends on Pi configured with a working model)
-./manage-server.sh update-build # Point engine's submodule to the latest remote commit and re-build it
+./manage-server.sh update-build # Point engine's submodule to the latest release and re-build it (pass a git ref for a branch or tag)
 ```

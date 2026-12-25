@@ -6,14 +6,14 @@ PREVIOUS_COMMIT="$2"
 NEW_COMMIT="$3"
 SUMMARY_FILE="$4"
 VERSION="$5"
-BRANCH="$6"
+REF_LABEL="$6"
 REPORT_DATE="$7"
 PRESET_FILE="${8:-}"
 TEMP_DIR="$(mktemp -d "$(dirname "$SUMMARY_FILE")/.summary.XXXXXX")"
 trap 'rm -rf "$TEMP_DIR"' EXIT
 
 {
-  printf '# %s - Summary for `%s (branch: %s)`\n\n' "$REPORT_DATE" "$VERSION" "$BRANCH"
+  printf '# %s - Summary for `%s (%s)`\n\n' "$REPORT_DATE" "$VERSION" "$REF_LABEL"
   printf -- '- Current:          %s\n' "$(git -C "$SRC_DIR" show -s --format='%h (%cs)' "$PREVIOUS_COMMIT")"
   printf -- '- Latest in Remote: %s\n' "$(git -C "$SRC_DIR" show -s --format='%h (%cs)' "$NEW_COMMIT")"
   printf -- '- New commits:      %s\n\n' "$(git -C "$SRC_DIR" rev-list --count "$PREVIOUS_COMMIT..$NEW_COMMIT")"

@@ -8,8 +8,8 @@ Usage: ./manage-server.sh [--instance <name>] <action> [installer options]
 Actions:
   install      Install/update the systemd template service and env file
   download-models  Download and verify models from the selected preset
-  update-build [engine] [branch]  Fetch the latest source and compile it
-  changelog [engine] [branch]  Summarize remote changes without updating or compiling
+  update-build [engine] [ref]  Fetch the latest release (or ref) and compile it
+  changelog [engine] [ref]  Summarize remote changes without updating or compiling
   enable       Enable the service at boot
   start        Start the service
   stop         Stop the service
@@ -23,8 +23,11 @@ Instance defaults to $INFER_SERVICE_INSTANCE or $USER.
 Engines are llama-cpp and basalt; pass --engine <name> to "install" to pick one.
 Installer options after "install" are forwarded to scripts/install-system-service.sh.
 The download-models action uses PRESET and MAX_JOBS from the environment.
-The update-build action defaults to llama-cpp on master. Basalt defaults to main.
-It does not restart the service.
+The update-build and changelog actions target the newest vX.Y.Z release tag by
+default, or the engine default branch (llama-cpp: master, basalt: main) when
+the remote has no such tag. A ref argument selects a branch or tag on the
+remote.
+update-build does not restart the service.
 The changelog action uses pi -p and saves /tmp/engine-<engine>-summary-YYYY-MM-DD.md.
 USAGE
 }
