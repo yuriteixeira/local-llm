@@ -12,10 +12,22 @@ PRESET_FILE="${8:-}"
 TEMP_DIR="$(mktemp -d "$(dirname "$SUMMARY_FILE")/.summary.XXXXXX")"
 trap 'rm -rf "$TEMP_DIR"' EXIT
 
+# Report value for a commit: the tag name when the commit sits exactly on a
+# tag, then the short hash and date; hash and date alone when no tag matches.
+commit_label() {
+  local commit="$1" tag info
+  info="$(git -C "$SRC_DIR" show -s --format='%h (%cs)' "$commit")"
+  if tag="$(git -C "$SRC_DIR" describe --tags --exact-match "$commit" 2>/dev/null)"; then
+    printf '%s, %s' "$tag" "$info"
+  else
+    printf '%s' "$info"
+  fi
+}
+
 {
   printf '# %s - Summary for `%s (%s)`\n\n' "$REPORT_DATE" "$VERSION" "$REF_LABEL"
-  printf -- '- Current:          %s\n' "$(git -C "$SRC_DIR" show -s --format='%h (%cs)' "$PREVIOUS_COMMIT")"
-  printf -- '- Latest in Remote: %s\n' "$(git -C "$SRC_DIR" show -s --format='%h (%cs)' "$NEW_COMMIT")"
+  printf -- '- Current:          %s\n' "$(commit_label "$PREVIOUS_COMMIT")"
+  printf -- '- Latest in Remote: %s\n' "$(commit_label "$NEW_COMMIT")"
   printf -- '- New commits:      %s\n\n' "$(git -C "$SRC_DIR" rev-list --count "$PREVIOUS_COMMIT..$NEW_COMMIT")"
 } > "$TEMP_DIR/summary.md"
 
