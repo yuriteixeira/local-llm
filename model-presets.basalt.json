@@ -15,6 +15,7 @@
       "drafter": "dflash2",
       "spec": 8,
       "vision": "dynamic",
+      "prompt-cache-every": 8192,
       "max-running": 1,
       "ram-reserve-mib": 4096,
       "conversation-idle-seconds": 600
